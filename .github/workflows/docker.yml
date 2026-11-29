@@ -43,8 +43,10 @@ jobs:
               echo "changed=true" >> "${GITHUB_OUTPUT}"
               exit 0
           fi
+          # --error-on=any: apt-get update exits 0 when it can't fetch the
+          # indexes, which would look like "no updates"
           if ! output=$(docker run --rm --platform linux/amd64 --entrypoint /bin/sh "${IMAGE}" \
-                               -c 'apt-get update -qq && apt list --upgradable 2>/dev/null'); then
+                               -c 'apt-get update -qq --error-on=any && apt list --upgradable 2>/dev/null'); then
               echo "Unable to check ${IMAGE} for updates, building"
               echo "changed=true" >> "${GITHUB_OUTPUT}"
               exit 0
