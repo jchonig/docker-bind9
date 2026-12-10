@@ -16,7 +16,7 @@ RUN \
 	apt-get -y autoremove && \
 	rm -rf /var/lib/apt/lists/*
 
-COPY root /
+COPY --chmod=u=rwX,go=rX root /
 
 EXPOSE 53/udp 53/tcp
 
