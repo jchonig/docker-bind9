@@ -4,6 +4,14 @@ A docker container to run ISC nameserver
 
 Image hosted at: `ghcr.io/jchonig/bind9`
 
+Tags:
+
+- `latest`: the newest build.
+- `9.20.24`: the newest build with that BIND version.
+- `9.20`: the newest build in that BIND series. Pin this to
+  get rebuilds and fixes without moving to a new BIND series,
+  which can need configuration changes.
+
 ## Usage
 
 ### docker-compose
