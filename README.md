@@ -52,9 +52,13 @@ volumes:
 
 ### Application setup
 
-- Any file in /etc/bind that does not exist in /config is make a
-  symlink to /etc/bind.  This allows referencing of default
-  configuration files w/o.
+- At startup, any file in /etc/bind that does not exist in /config
+  is made a symlink to /etc/bind.  This allows referencing the
+  default configuration files without copying them.
+- Symlinks in /config that point into /etc/bind at a file that no
+  longer exists (e.g. after a bind9 package upgrade drops it) are
+  removed at startup.  Check named.conf for includes of removed
+  files.
 - Any changes in the /config directory will cause a named to be
   reloaded.
 
