@@ -34,9 +34,22 @@ usermod -o -u "$PUID" bind
 #	Fix our config dir
 #
 cd /config
+shopt -s nullglob
+
+# Remove links we made to files the bind9 package no longer ships
+for link in *; do
+    [[ -L ${link} && ! -e ${link} ]] || continue
+    target=$(readlink "${link}")
+    if [[ ${target} == /etc/bind/* ]]; then
+	echo "Removing dangling link /config/${link} -> ${target}"
+	rm -f "${link}"
+    fi
+done
+
+# Link any file in /etc/bind that /config does not have
 for path in /etc/bind/*; do
-    file=$(basename ${path})
-    test -f ${file} || ln -sf ${path} .
+    file=${path##*/}
+    [[ -e ${file} || -L ${file} ]] || ln -s "${path}" .
 done
 chmod g+w /config
 chown root:bind rndc.key
